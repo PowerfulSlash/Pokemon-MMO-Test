@@ -1,0 +1,15 @@
+# Render blueprint (free web service). Deploy by connecting this repo on render.com.
+# NOTE: free Render disks are wiped on redeploy/restart, so accounts reset unless you
+# add a persistent disk (paid) or move storage to a database. See README.
+services:
+  - type: web
+    name: pokemmo
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PokéMMO · prototype</title>
+<meta name="description" content="PokéMMO-style prototype: overworld, battles, trading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Login -->
+<section id="login" class="screen">
+  <div class="auth">
+    <div class="logo">
+      <div class="mark"></div>
+      <h1>PokéMMO</h1>
+      <p>prototype · Gen I · battles &amp; trading</p>
+    </div>
+    <form id="authForm" class="panel">
+      <div class="field">
+        <label for="name">Trainer name</label>
+        <input id="name" autocomplete="username" placeholder="3–16 letters, numbers or _" required>
+      </div>
+      <div class="field">
+        <label for="pass">Password</label>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="6+ characters" required>
+      </div>
+      <div class="btnRow" style="margin-top:4px">
+        <button class="btn primary" type="submit" style="flex:1">Log in</button>
+        <button class="btn" id="registerBtn" type="button" style="flex:1">Create account</button>
+      </div>
+      <div id="authMsg" class="err"></div>
+    </form>
+    <p class="fine">Fan project, not affiliated with Nintendo, Game Freak or Creatures.<br>Sprites: PMD SpriteCollab (CC BY-NC 4.0).</p>
+  </div>
+</section>
+
+<!-- Starter -->
+<section id="starter" class="screen hidden">
+  <div class="starterWrap">
+    <h2>Choose your partner</h2>
+    <p>This Pokémon starts at level 5. Pick wisely.</p>
+    <div class="starters" id="starterRow"></div>
+  </div>
+</section>
+
+<!-- Game -->
+<section id="game" class="screen hidden">
+  <header class="topbar">
+    <div class="brand"><i></i>PokéMMO</div>
+    <div class="loc"><span id="mapName">—</span><small>current area</small></div>
+    <div class="stats">
+      <span class="chip" title="Poké Balls">◉ <b id="balls">0</b></span>
+      <span class="chip" id="who">Trainer</span>
+      <button id="logout" class="btn ghost sm">Log out</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="worldFrame">
+      <canvas id="world" width="640" height="480"></canvas>
+      <div class="hint" id="hint"><kbd>W A S D</kbd> or <kbd>arrows</kbd> to walk</div>
+    </div>
+    <aside class="side">
+      <nav class="tabs" role="tablist">
+        <button id="tabPartyBtn" class="on" data-tab="party">Party</button>
+        <button id="tabTrainersBtn" data-tab="trainers">Trainers</button>
+      </nav>
+      <div id="tabParty" class="list"></div>
+      <div id="tabTrainers" class="list hidden">
+        <div id="players"></div>
+        <div class="helpCard" style="margin-top:8px">
+          Stand within 4 tiles of a trainer to battle or trade.<br>
+          Walk through <b>tall grass</b> on Route 1 to find wild Pokémon.<br>
+          Heal at the red <b>Center</b> in the village.
+        </div>
+      </div>
+    </aside>
+  </main>
+</section>
+
+<!-- Battle -->
+<section id="battle" class="overlay hidden">
+  <div class="arena">
+    <div class="scene">
+      <canvas id="battleCanvas" width="900" height="440"></canvas>
+      <div class="hudCard foe" id="hudFoe"></div>
+      <div class="hudCard me" id="hudMe"></div>
+    </div>
+    <div class="textbox" id="battleLog"></div>
+    <div class="menu" id="battleControls"></div>
+  </div>
+</section>
+
+<!-- Trade -->
+<section id="trade" class="overlay hidden">
+  <div class="panel trade">
+    <h2>Trade with <span id="tradeWith"></span></h2>
+    <div class="offers">
+      <div class="offer"><small>You offer</small><div id="tradeMine" class="muted">Nothing yet</div></div>
+      <div class="offer"><small>They offer</small><div id="tradeTheirs" class="muted">Nothing yet</div></div>
+    </div>
+    <div class="small muted">Pick one of your Pokémon to offer. You always keep at least one.</div>
+    <div id="tradeParty" class="pickGrid"></div>
+    <div class="btnRow" style="justify-content:flex-end">
+      <button id="tradeCancel" class="btn danger">Cancel</button>
+      <button id="tradeConfirm" class="btn primary">Confirm trade</button>
+    </div>
+    <div id="tradeStatus" class="small muted" style="text-align:right"></div>
+  </div>
+</section>
+
+<div id="invite" class="invite panel hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="sprite-meta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

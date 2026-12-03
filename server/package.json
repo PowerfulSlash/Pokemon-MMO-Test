@@ -1,0 +1,19 @@
+{
+  "name": "pokemmo-server",
+  "version": "0.2.0",
+  "description": "PokeMMO-style prototype server (accounts, overworld, battles, trades)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "DEV=1 node server.js",
+    "test": "node sim.test.js && node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pg": "^8.23.1",
+    "ws": "^8.23.1"
+  },
+  "private": true
+}

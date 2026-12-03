@@ -1,0 +1,4 @@
+node_modules/
+server/data/state.json
+server/data/test-state.json
+server/data/smoke.json
